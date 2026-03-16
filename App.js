@@ -2,10 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
 import { View, Text, Image, Animated, Easing } from 'react-native';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 const WEBVIEW_URL = 'http://192.168.101.25/Estrategias-Ventas/login';
-const LOGO = require('./assets/logo.jpg'); // Asegúrate de que logo.jpg esté en assets/
+const LOGO = require('./assets/estrategias.png'); // Usa estrategias.png como logo animado
 
 export default function App() {
   const [loading, setLoading] = useState(true);
@@ -33,10 +32,11 @@ export default function App() {
   if (loading) {
     return (
       <SafeAreaView style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#fff' }}>
-        <Image source={LOGO} style={{ width: 120, height: 120, marginBottom: 24, borderRadius: 16 }} resizeMode="contain" />
-        <Animated.View style={{ marginBottom: 16, transform: [{ rotate: spin }] }}>
-          <Icon name="chart-line" size={48} color="#1976d2" />
-        </Animated.View>
+        <Animated.Image
+          source={LOGO}
+          style={{ width: 120, height: 120, marginBottom: 24, borderRadius: 16, transform: [{ rotate: spin }] }}
+          resizeMode="contain"
+        />
         <Text style={{ fontSize: 18, color: '#1976d2', fontWeight: 'bold' }}>Cargando Estrategias ventas</Text>
       </SafeAreaView>
     );
